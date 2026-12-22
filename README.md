@@ -10,7 +10,7 @@ Serve the repository root over HTTP so the page can fetch its content.
 python -m http.server 8080
 ```
 
-Open [localhost:8080](http://localhost:8080/). Use the arrow keys to navigate, Enter to open the selected item, or the on-screen controls on touch devices. Section tabs and item links also work directly with the pointer.
+Open [localhost:8080](http://localhost:8080/). Use the arrow keys to navigate, Enter to open the selected item, or the on-screen controls on touch devices. Click a section icon to switch sections or click an entry to select and open it when it has a link.
 
 ## Refresh content from the academic portfolio
 

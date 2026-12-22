@@ -1,211 +1,409 @@
-const sectionBar = document.querySelector('#sections');
-const panels = document.querySelector('#panels');
-const status = document.querySelector('#menu-status');
-const navigation = document.querySelector('#navigation');
-const openButton = navigation.querySelector('[data-direction="enter"]');
-const soundToggle = document.querySelector('#sound-toggle');
-const sound = document.querySelector('#nav-sound');
-const backdrop = document.querySelector('#backdrop');
-const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const video = document.getElementById('vid');
+const menu = document.getElementById('menu');
+const xmbMain = document.getElementById('xmb-main');
+const navSound = document.getElementById('nav');
+const mobileJoystick = document.getElementById('mobile-joystick');
+
+const mobileMedia = window.matchMedia('(max-width: 900px), (pointer: coarse)');
 
 let sections = [];
 let sectionIndex = 0;
-let itemIndex = 0;
+let subsectionIndex = 0;
+let isMobileView = false;
 
-const element = (tag, className, text) => {
-  const node = document.createElement(tag);
-  if (className) node.className = className;
-  if (text) node.textContent = text;
-  return node;
+const SECTION_TO_SUBMENU_GAP = 12;
+const MIN_SELECTED_TOP = 0;
+const SUBMENU_INDEX_CLASSES = ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
+const DESKTOP_ANCHOR_OFFSET = 460;
+const MOBILE_SUBMENU_WIDTH = 142;
+const SCREEN_PADDING = 18;
+const MOBILE_INACTIVE_SECTION_OFFSET_X = 72;
+
+const playNavSound = () => {
+  navSound.currentTime = 0;
+  navSound.play().catch(() => {});
 };
 
-const icon = (src, className) => {
-  const img = element('img', className);
-  img.src = src;
-  img.alt = '';
-  img.draggable = false;
-  return img;
-};
-
-const safeHref = (href) => {
-  if (!href) return null;
-  try {
-    const url = new URL(href, document.baseURI);
-    return ['https:', 'http:', 'mailto:'].includes(url.protocol) ? url.href : null;
-  } catch {
-    return null;
-  }
-};
-
-const playSound = () => {
-  if (soundToggle.getAttribute('aria-pressed') !== 'true') return;
-  sound.currentTime = 0;
-  sound.play().catch(() => {});
-};
-
-const currentItem = () => sections[sectionIndex]?.items[itemIndex];
-
-function selectItem(index, { focus = false, reveal = false } = {}) {
+const moveMenu = () => {
   const section = sections[sectionIndex];
-  section.items[itemIndex]?.row.classList.remove('is-selected');
-  itemIndex = index;
-  const item = currentItem();
-  openButton.setAttribute('aria-disabled', String(!item?.link));
-  if (!item) return;
-  item.row.classList.add('is-selected');
-  if (focus) item.row.focus({ preventScroll: true });
-  if (reveal) item.row.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-}
+  const icon = section?.querySelector(':scope > img');
+  if (!icon) return;
 
-function selectSection(index, { focus = false } = {}) {
-  const previous = sections[sectionIndex];
-  const next = sections[index];
-  if (previous !== next) {
-    previous.tab.tabIndex = -1;
-    previous.tab.setAttribute('aria-selected', 'false');
-    previous.panel.hidden = true;
-    previous.items[itemIndex]?.row.classList.remove('is-selected');
-    sectionIndex = index;
+  const width = document.documentElement.clientWidth;
+  const anchor = isMobileView
+    ? Math.min(width * 0.52, width - MOBILE_SUBMENU_WIDTH - SCREEN_PADDING)
+    : width / 2 - DESKTOP_ANCHOR_OFFSET;
+  const x = Math.max(SCREEN_PADDING, Math.round(anchor));
+  xmbMain.style.transform = `translateX(${x - section.offsetLeft - icon.offsetLeft}px)`;
+};
+
+const getActiveSubmenu = () => sections[sectionIndex]?.querySelectorAll('.submenu')[subsectionIndex] ?? null;
+
+const openEnterableFromSubmenu = (submenu) => {
+  if (!submenu) return false;
+
+  const link = submenu.querySelector('a[href]');
+  if (link) {
+    const href = link.href || link.getAttribute('href');
+    if (!href) return false;
+
+    const shouldOpenNewTab = link.target === '_blank';
+    if (isMobileView) {
+      window.location.assign(href);
+    } else if (shouldOpenNewTab) {
+      window.open(href, '_blank', 'noopener,noreferrer');
+    } else {
+      window.location.assign(href);
+    }
+    return true;
   }
 
-  next.tab.tabIndex = 0;
-  next.tab.setAttribute('aria-selected', 'true');
-  next.panel.hidden = false;
-  selectItem(previous === next ? itemIndex : 0);
-  if (focus) next.tab.focus({ preventScroll: true });
-  next.tab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-}
+  const url = submenu.dataset.enterUrl;
+  if (!url) return false;
 
-function move(direction, target) {
-  if (!sections.length) return;
+  if (isMobileView) {
+    window.location.assign(url);
+  } else {
+    window.open(url, '_blank', 'noopener,noreferrer');
+  }
+  return true;
+};
+
+const syncActiveSubmenuAlignment = () => {
+  const section = sections[sectionIndex];
+  const icon = section.querySelector(':scope > img');
+  const contents = section.querySelector('.xmb-contents');
+  const firstItem = contents.querySelector('.submenu');
+  if (!firstItem) return;
+
+  const deltaX = icon.offsetLeft - contents.offsetLeft - firstItem.offsetLeft;
+  section.style.setProperty('--submenu-align-shift', `${deltaX}px`);
+};
+
+const resetSubmenuStackLayout = (section) => {
+  const contents = section.querySelector('.xmb-contents');
+  if (contents) contents.style.minHeight = '';
+
+  section.querySelectorAll('.submenu').forEach((submenu) => {
+    submenu.style.position = '';
+    submenu.style.left = '';
+    submenu.style.top = '';
+    submenu.style.marginTop = '';
+    submenu.style.zIndex = '';
+    submenu.style.opacity = '';
+  });
+};
+
+const stackActiveSubmenus = () => {
+  sections.forEach((section, idx) => {
+    const contents = section.querySelector('.xmb-contents');
+    const submenus = Array.from(section.querySelectorAll('.submenu'));
+
+    if (!contents || submenus.length === 0 || idx !== sectionIndex) {
+      resetSubmenuStackLayout(section);
+      return;
+    }
+
+    const sectionIcon = section.querySelector(':scope > img');
+    const activeRect = submenus[subsectionIndex].getBoundingClientRect();
+    const contentsRect = contents.getBoundingClientRect();
+    const iconRect = sectionIcon?.getBoundingClientRect();
+
+    const iconAnchoredTop = iconRect
+      ? Math.round(iconRect.bottom - contentsRect.top) + SECTION_TO_SUBMENU_GAP
+      : MIN_SELECTED_TOP;
+    const pinnedTop = Math.max(MIN_SELECTED_TOP, iconAnchoredTop);
+
+    const tallestRow = Math.max(...submenus.map((submenu) => submenu.getBoundingClientRect().height));
+    const rowStep = Math.max(90, Math.ceil(tallestRow + 16));
+
+    submenus.forEach((submenu, subIdx) => {
+      const submenuRect = submenu.getBoundingClientRect();
+      let top = pinnedTop + ((subIdx - subsectionIndex) * rowStep);
+
+      if (subIdx < subsectionIndex && iconRect) {
+        const nearestSafeTop = iconRect.top - contentsRect.top - submenuRect.height - 14;
+        const slotsAbove = subsectionIndex - 1 - subIdx;
+        top = nearestSafeTop - (slotsAbove * rowStep);
+      }
+
+      submenu.style.position = 'absolute';
+      submenu.style.left = '0';
+      submenu.style.top = `${Math.round(top)}px`;
+      submenu.style.marginTop = '0';
+      submenu.style.zIndex = subIdx === subsectionIndex ? '3' : '2';
+      submenu.style.opacity = subIdx < subsectionIndex ? '0.65' : '1';
+    });
+
+    const lastSubmenu = submenus[submenus.length - 1];
+    const lastTop = parseFloat(lastSubmenu.style.top || '0');
+    contents.style.minHeight = `${Math.ceil(lastTop + activeRect.height + 28)}px`;
+  });
+};
+
+const updateMobileMode = () => {
+  isMobileView = mobileMedia.matches;
+  document.body.classList.toggle('mobile-mode', isMobileView);
+};
+
+const refreshActiveLayout = () => {
+  if (sections.length === 0) return;
+  moveMenu();
+  stackActiveSubmenus();
+  syncActiveSubmenuAlignment();
+};
+
+const triggerEnterAction = () => {
+  const activeSubmenu = getActiveSubmenu();
+  if (!activeSubmenu) return false;
+
+  if (openEnterableFromSubmenu(activeSubmenu)) {
+    playNavSound();
+    return true;
+  }
+
+  return false;
+};
+
+const handleDirectionInput = (direction) => {
+  if (sections.length === 0) return;
   if (direction === 'enter') {
-    currentItem()?.link?.click();
+    triggerEnterAction();
     return;
   }
 
-  if (direction === 'left' || direction === 'right') {
-    const next = sectionIndex + (direction === 'right' ? 1 : -1);
-    if (!sections[next]) return;
-    selectSection(next, { focus: sectionBar.contains(target) || panels.contains(target) });
-  } else {
-    const next = itemIndex + (direction === 'down' ? 1 : -1);
-    if (!sections[sectionIndex].items[next]) return;
-    selectItem(next, { focus: !navigation.contains(target), reveal: true });
+  const focusWasInSubmenu = Boolean(document.activeElement.closest('.submenu'));
+  const changed = direction === 'up' || direction === 'down'
+    ? setSubsection(subsectionIndex + (direction === 'down' ? 1 : -1))
+    : setSection(sectionIndex + (direction === 'right' ? 1 : -1));
+  if (!changed) return;
+
+  if (focusWasInSubmenu) {
+    const submenu = getActiveSubmenu();
+    const target = submenu?.querySelector('a[href]') ?? (submenu?.classList.contains('enterable') ? submenu : menu);
+    target.focus({ preventScroll: true });
   }
-  playSound();
-}
+  playNavSound();
+};
 
-function renderItem(item, index) {
-  const row = element('article', 'item');
-  row.tabIndex = -1;
-  row.append(icon(item.image, 'item-icon'));
+const updateSubmenuState = () => {
+  const currentSection = sections[sectionIndex];
+  currentSection.querySelectorAll('.submenu').forEach((submenu, idx) => {
+    const active = idx === subsectionIndex;
+    submenu.classList.toggle('active', active);
+    submenu.classList.toggle('inactive', idx < subsectionIndex);
 
-  const content = element('div', 'item-content');
-  const title = element('h3', 'item-title');
-  const href = safeHref(item.enterUrl || item.link?.href);
-  const link = href ? element('a', 'item-link', item.title) : null;
-  if (link) {
-    link.href = href;
-    title.append(link);
-  } else {
-    title.textContent = item.title;
-  }
-  content.append(title);
-  if (item.subtext) content.append(element('p', 'item-meta', item.subtext));
-  if (item.subtext2) content.append(element('p', 'item-description', item.subtext2));
+    const link = submenu.querySelector('a[href]');
+    if (link) link.tabIndex = active ? 0 : -1;
+    else if (submenu.classList.contains('enterable')) submenu.tabIndex = active ? 0 : -1;
+  });
+  stackActiveSubmenus();
+  syncActiveSubmenuAlignment();
+};
 
-  if (item.link?.text) content.append(element('p', 'item-meta', item.link.text));
-  row.append(content);
-  row.addEventListener('focusin', () => selectItem(index));
-  row.addEventListener('click', () => selectItem(index));
-  return { row, link };
-}
-
-function renderSection(section, index) {
-  const tab = element('button', 'section-tab');
-  tab.type = 'button';
-  tab.id = `section-${index}`;
-  tab.tabIndex = -1;
-  tab.setAttribute('role', 'tab');
-  tab.setAttribute('aria-selected', 'false');
-  tab.setAttribute('aria-controls', `panel-${index}`);
-  tab.append(icon(section.icon, 'section-icon'), element('span', null, section.title));
-  tab.addEventListener('click', () => {
-    if (sectionIndex !== index) playSound();
-    selectSection(index);
+const updateSectionState = () => {
+  const inactiveOffset = isMobileView ? MOBILE_INACTIVE_SECTION_OFFSET_X : 160;
+  sections.forEach((section, idx) => {
+    const active = idx === sectionIndex;
+    section.classList.toggle('active', active);
+    section.querySelector('.xmb-contents').inert = !active;
+    section.style.transform = idx > sectionIndex ? `translateX(${inactiveOffset}px)` : 'translateX(0)';
   });
 
-  const panel = element('section', 'section-panel');
-  panel.id = `panel-${index}`;
-  panel.hidden = true;
-  panel.tabIndex = 0;
-  panel.setAttribute('role', 'tabpanel');
-  panel.setAttribute('aria-labelledby', tab.id);
-  panel.append(element('h2', 'sr-only', section.title));
-
-  const items = (section.items ?? []).map(renderItem);
-  if (items.length) panel.append(...items.map((item) => item.row));
-  else panel.append(element('p', 'empty-section', 'No items in this section yet.'));
-
-  sectionBar.append(tab);
-  panels.append(panel);
-  return { tab, panel, items };
-}
-
-const keyDirections = {
-  ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down', Enter: 'enter',
+  moveMenu();
+  updateSubmenuState();
 };
 
-document.addEventListener('keydown', (event) => {
+const setSection = (newIndex) => {
+  if (!sections[newIndex] || newIndex === sectionIndex) return false;
+
+  sectionIndex = newIndex;
+  subsectionIndex = 0;
+  updateSectionState();
+  return true;
+};
+
+const setSubsection = (newIndex) => {
+  const count = sections[sectionIndex].querySelectorAll('.submenu').length;
+  if (newIndex < 0 || newIndex >= count || newIndex === subsectionIndex) return false;
+
+  subsectionIndex = newIndex;
+  updateSubmenuState();
+  return true;
+};
+
+const registerPointerNavigation = () => {
+  sections.forEach((section, sIndex) => {
+    section.addEventListener('click', () => {
+      if (setSection(sIndex)) playNavSound();
+    });
+
+    section.querySelectorAll('.submenu').forEach((submenu, subIndex) => {
+      submenu.addEventListener('click', (event) => {
+        event.stopPropagation();
+        const moved = setSubsection(subIndex);
+        const nativeLink = event.target.closest('a[href]');
+        const opened = !nativeLink && openEnterableFromSubmenu(submenu);
+        if (moved || opened || nativeLink) playNavSound();
+      });
+    });
+  });
+};
+
+const registerMobileJoystick = () => {
+  mobileJoystick.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-dir]');
+    if (button) handleDirectionInput(button.dataset.dir);
+  });
+};
+
+const createItemNode = (item, idx) => {
+  const submenu = document.createElement('div');
+  const idxClass = SUBMENU_INDEX_CLASSES[idx] ?? `item-${idx + 1}`;
+  submenu.className = `submenu ${idxClass}`;
+
+  const hasAction = Boolean(item.enterUrl || item.link?.href);
+  if (hasAction) submenu.classList.add('enterable');
+  if (item.enterUrl) {
+    submenu.dataset.enterUrl = item.enterUrl;
+    if (!item.link?.href) submenu.setAttribute('role', 'link');
+  }
+
+  const img = document.createElement('img');
+  img.className = item.imageClass || 'abimg';
+  img.src = item.image;
+  img.alt = item.alt || item.title || 'Item image';
+  submenu.appendChild(img);
+
+  const context = document.createElement('div');
+  context.className = 'context';
+
+  const title = document.createElement('p');
+  title.className = 'item-title';
+  title.textContent = item.title || '';
+  context.appendChild(title);
+
+  if (item.link?.href) {
+    const p = document.createElement('p');
+    p.className = 'subtext';
+
+    const a = document.createElement('a');
+    a.href = item.link.href;
+    a.textContent = item.link.text || item.link.href;
+
+    const isExternal = /^https?:/i.test(item.link.href);
+    if (isExternal) {
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+    }
+
+    p.appendChild(a);
+    context.appendChild(p);
+  } else if (item.subtext) {
+    const p = document.createElement('p');
+    p.className = 'subtext';
+    p.textContent = item.subtext;
+    context.appendChild(p);
+  }
+
+  if (item.subtext2) {
+    const p2 = document.createElement('p');
+    p2.className = 'subtext2';
+    p2.textContent = item.subtext2;
+    context.appendChild(p2);
+  }
+
+  submenu.appendChild(context);
+  return submenu;
+};
+
+const renderSections = (data) => {
+  xmbMain.innerHTML = '';
+
+  data.sections.forEach((sectionData) => {
+    const section = document.createElement('div');
+    section.className = 'xmb-title xmb-column';
+    if (sectionData.id) section.dataset.section = sectionData.id;
+
+    const icon = document.createElement('img');
+    icon.className = sectionData.iconClass || 'messages';
+    icon.src = sectionData.icon;
+    icon.alt = sectionData.title;
+
+    const title = document.createElement('p');
+    title.className = 'titletext';
+    title.textContent = sectionData.title;
+
+    const contents = document.createElement('div');
+    contents.className = 'xmb-contents';
+
+    (sectionData.items || []).forEach((item, idx) => {
+      contents.appendChild(createItemNode(item, idx));
+    });
+
+    section.append(icon, title, contents);
+    xmbMain.appendChild(section);
+  });
+
+  sections = Array.from(document.querySelectorAll('.xmb-column'));
+  sectionIndex = Math.max(0, data.sections.findIndex((section) => section.active));
+  subsectionIndex = 0;
+};
+
+const loadPortfolioData = async () => {
+  const response = await fetch('data/portfolio.json', { cache: 'no-store' });
+  if (!response.ok) throw new Error(`Failed to load portfolio data (${response.status})`);
+  return response.json();
+};
+
+const keyDirections = {
+  ArrowDown: 'down', ArrowUp: 'up', ArrowRight: 'right', ArrowLeft: 'left', Enter: 'enter',
+};
+
+document.body.addEventListener('keydown', (event) => {
   const direction = keyDirections[event.key];
-  if (!direction || !sections.length || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-  if (direction === 'enter' && event.target.closest('button, a')) return;
+  if (!direction || sections.length === 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  if (direction === 'enter' && (event.repeat || event.target.closest('a[href], button'))) return;
+
   event.preventDefault();
-  move(direction, event.target);
+  handleDirectionInput(direction);
 });
 
-navigation.addEventListener('click', (event) => {
-  const button = event.target.closest('[data-direction]');
-  if (button && button.getAttribute('aria-disabled') !== 'true') move(button.dataset.direction, button);
-});
-
-soundToggle.addEventListener('click', () => {
-  const enabled = soundToggle.getAttribute('aria-pressed') === 'true';
-  soundToggle.setAttribute('aria-pressed', String(!enabled));
-  playSound();
-});
-
-function updateBackdrop() {
-  if (reducedMotion.matches) {
-    backdrop.pause();
-    backdrop.hidden = true;
-    return;
-  }
-
-  backdrop.hidden = false;
-  if (!backdrop.getAttribute('src')) backdrop.src = backdrop.dataset.src;
-  backdrop.play().catch(() => {});
-}
-
-async function init() {
+const init = async () => {
   try {
-    const response = await fetch('data/portfolio.json');
-    if (!response.ok) throw new Error(`Portfolio request failed (${response.status})`);
-    const data = await response.json();
-    if (!data.sections?.length) throw new Error('No sections in portfolio data');
-    sections = data.sections.map(renderSection);
+    const data = await loadPortfolioData();
+    renderSections(data);
 
-    status.hidden = true;
-    sectionBar.hidden = false;
-    navigation.hidden = false;
-    soundToggle.hidden = false;
-    selectSection(Math.max(0, data.sections.findIndex((section) => section.active)));
+    updateMobileMode();
+    updateSectionState();
+    xmbMain.querySelectorAll('img').forEach((img) => {
+      if (!img.complete) img.addEventListener('load', refreshActiveLayout, { once: true });
+    });
+    registerPointerNavigation();
+    registerMobileJoystick();
   } catch (error) {
+    // eslint-disable-next-line no-console
     console.error(error);
-    status.textContent = 'The XMB menu could not load. Use the academic portfolio link above or reload this page.';
   }
-}
+
+  video.play().catch(() => {});
+  video.style.opacity = '1';
+  menu.style.opacity = '1';
+  document.body.classList.add('app-ready');
+};
+
+let resizeFrame;
+window.addEventListener('resize', () => {
+  cancelAnimationFrame(resizeFrame);
+  resizeFrame = requestAnimationFrame(() => {
+    if (sections.length === 0) return;
+    updateMobileMode();
+    updateSectionState();
+  });
+});
+
+xmbMain.addEventListener('transitionend', (event) => {
+  if (event.propertyName === 'margin-left' && event.target.classList.contains('xmb-column')) moveMenu();
+});
 
 init();
-updateBackdrop();
-reducedMotion.addEventListener('change', updateBackdrop);

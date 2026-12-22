@@ -1,40 +1,33 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="Michele Magrini’s academic portfolio in XMB mode.">
-  <title>Michele Magrini · XMB Portfolio</title>
-  <link rel="icon" href="images/new_user.png">
-  <link rel="stylesheet" href="scss/main.css">
-  <script defer src="js/script.js"></script>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XMB Portfolio</title>
+    <link rel="stylesheet" href="scss/main.css">
+    <script defer src="js/script.js"></script>
 </head>
 <body>
-  <audio id="nav-sound" src="audio/nav.mp3" preload="none"></audio>
-  <video id="backdrop" loop muted playsinline preload="none" data-src="images/vid.mp4" aria-hidden="true"></video>
+    <audio id="nav" src="audio/nav.mp3" type="audio/mpeg"></audio>
+    <video autoplay loop muted playsinline class="back-vid" id="vid" src="images/vid.mp4" type="video/mp4"></video>
 
-  <header class="site-header">
-    <a class="site-home" href="https://mich1803.github.io/academic-portfolio/">← Academic portfolio</a>
-    <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="false" hidden>Navigation sound</button>
-  </header>
+    <main id="menu" tabindex="-1">
+        <section class="xmb-main" id="xmb-main"></section>
+    </main>
 
-  <main>
-    <h1 class="sr-only">Michele Magrini · XMB Portfolio</h1>
-    <p id="menu-status" role="status">Loading portfolio…</p>
-    <noscript><p>Browse the <a href="https://mich1803.github.io/academic-portfolio/">academic portfolio</a> without JavaScript.</p></noscript>
-    <div id="sections" class="section-bar" role="tablist" aria-label="Portfolio sections" hidden></div>
-    <div id="panels" class="panels"></div>
-  </main>
-
-  <aside class="navigation" id="navigation" aria-label="Navigation controls" hidden>
-    <p class="keyboard-hint"><kbd>←</kbd> <kbd>→</kbd> Sections <kbd>↑</kbd> <kbd>↓</kbd> Items <kbd>Enter</kbd> Open</p>
-    <div class="direction-pad">
-      <button type="button" data-direction="left" aria-label="Previous section">←</button>
-      <button type="button" data-direction="up" aria-label="Previous item">↑</button>
-      <button type="button" data-direction="down" aria-label="Next item">↓</button>
-      <button type="button" data-direction="right" aria-label="Next section">→</button>
-      <button type="button" data-direction="enter" aria-label="Open selected item">↵</button>
+    <div class="mobile-joystick" id="mobile-joystick" aria-label="Mobile navigation controls">
+        <button type="button" class="joy-btn joy-up" data-dir="up" aria-label="Move up">▲</button>
+        <button type="button" class="joy-btn joy-left" data-dir="left" aria-label="Move left">◀</button>
+        <button type="button" class="joy-btn joy-center" data-dir="enter" aria-label="Open selected item">⏎</button>
+        <button type="button" class="joy-btn joy-right" data-dir="right" aria-label="Move right">▶</button>
+        <button type="button" class="joy-btn joy-down" data-dir="down" aria-label="Move down">▼</button>
     </div>
-  </aside>
+
+    <div class="xmb-help-banner" aria-hidden="true">
+        <span class="hint-keys">⇦ ⇧ ⇩ ⇨</span> Move
+        <span class="hint-sep">|</span>
+        <span class="hint-keys">⏎ Enter</span> Open selected item
+    </div>
 </body>
 </html>
