@@ -20,9 +20,9 @@ With Node.js 22.12 or later and the dependencies installed in the academic portf
 node scripts/sync-portfolio.mjs ../academic-portfolio
 ```
 
-Commit the updated `data/portfolio.json` and `images/profile.jpeg`. The script reads Markdown frontmatter, publication visibility, and active social links from Astro. It uses English translations where available and points to the canonical portfolio pages for full content. The published XMB site is static and needs no Node.js runtime.
+Commit the updated `data/portfolio.json`. The script reads Markdown frontmatter, publication visibility, and active social links from Astro. It uses English translations where available and points to the canonical portfolio pages for full content. The published XMB site is static and needs no Node.js runtime.
 
-Forks can edit `data/portfolio.json` directly. Each section takes an `id`, `title`, `icon`, an optional `active` flag, and an `items` array. Each item takes a `title`, `image`, optional `subtext` and `subtext2`, and either an `enterUrl` or a `link` with `href` and `text`. The browser loads `scss/main.css` directly.
+Forks can edit `data/portfolio.json` directly. Each section takes an `id`, `title`, `icon`, an optional `active` flag, and an `items` array. Each item takes a `title` and can include an `image`, `subtext`, and `subtext2`. The item can link to an `enterUrl` or a `link` with `href` and `text`, or open a list of nested `items`. The browser loads `scss/main.css` directly.
 
 ## Deployment
 

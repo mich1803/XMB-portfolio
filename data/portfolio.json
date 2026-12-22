@@ -7,10 +7,11 @@
       "items": [
         {
           "title": "Michele Magrini",
-          "image": "images/profile.jpeg",
+          "image": "images/propic.png",
+          "imageClass": "profile-photo",
           "subtext": "Sapienza University · Rome, Italy",
           "subtext2": "M.Sc. student in Applied Mathematics for Artificial Intelligence and Student Researcher.",
-          "enterUrl": "https://mich1803.github.io/academic-portfolio/"
+          "enterUrl": "https://mich1803.github.io/portfolio/"
         }
       ]
     },
@@ -64,46 +65,45 @@
       "icon": "images/research.png",
       "items": [
         {
-          "title": "An Explainability Framework for Using Spectrograms with Spatial Attention and SHAP to Monitor Fault-Zone Evolution During The Seismic Cycle",
-          "image": "images/eq.png",
-          "subtext": "AGU26",
-          "subtext2": "A framework combining spatial attention and SHAP to interpret spectrogram-based models of fault-zone evolution.",
-          "enterUrl": "https://mich1803.github.io/academic-portfolio/publications/scholar-an-explainability-framework-for-using-spectrograms-with-spatial-attention-and-shap-to-monitor-fault--2026/"
-        },
-        {
-          "title": "Explainable AI for Understanding Seismic Signatures of Fault-Zone Evolution During The Seismic Cycle",
-          "image": "images/eq.png",
-          "subtext": "AGU26",
-          "subtext2": "AGU26 poster on using explainable AI to study seismic signatures of fault-zone evolution.",
-          "enterUrl": "https://mich1803.github.io/academic-portfolio/publications/scholar-explainable-ai-for-understanding-seismic-signatures-of-fault-zone-evolution-during-the-seismic-cycle-2026/"
-        },
-        {
-          "title": "From Foreshock-Aftershock Classification to Time-Dependent Seismic Cycle Monitoring: Station-Wise CNN-SHAP Analysis of Norcia 2016",
-          "image": "images/eq.png",
-          "subtext": "ML4SEG 2026 Abstract Volume, Miscellanea INGV 113",
-          "subtext2": "Station-specific CNNs and SHAP track how seismic waveform features vary across the 2016 Norcia sequence.",
-          "enterUrl": "https://mich1803.github.io/academic-portfolio/publications/ml4seg-2026-station-wise-cnn-shap/"
-        },
-        {
-          "title": "Analysis of Foreshocks and Aftershocks in a microseismic sequence in Switzerland using Explainable AI",
-          "image": "images/eq.png",
-          "subtext": "EGU26, 2026",
-          "subtext2": "A CNN distinguishes pre- and post-mainshock seismic traces, while SHAP identifies physically meaningful 30–40 Hz features linked to foreshock activity.",
-          "enterUrl": "https://mich1803.github.io/academic-portfolio/publications/scholar-analysis-of-foreshocks-and-aftershocks-in-a-microseismic-sequence-in-switzerland-using-explainable-a-2026/"
-        },
-        {
-          "title": "Station-Level and Network-Wide SHAP Explanation of CNN Models for Seismic Cycle Monitoring: Evidence from Norcia 2016",
-          "image": "images/eq.png",
-          "subtext": "EGU26, 2026",
-          "subtext2": "CNNs classify foreshocks and aftershocks with high accuracy, while SHAP reveals that station-specific effects strongly influence model interpretability.",
-          "enterUrl": "https://mich1803.github.io/academic-portfolio/publications/scholar-station-level-and-network-wide-shap-explanation-of-cnn-models-for-seismic-cycle-monitoring-evidence--2026/"
-        },
-        {
           "title": "Explainable Machine Learning for Earthquakes: SHAP Interpretation of CNNs to Distinguish Seismic Spectrograms of Foreshocks and Aftershocks",
-          "image": "images/eq.png",
           "subtext": "International Conference on Image Analysis and Processing, 312-323, 2025",
           "subtext2": "A CNN classifies foreshocks and aftershocks with 99.66% accuracy, while SHAP links its predictions to a narrow 30 Hz band and reveals possible fault-healing patterns.",
-          "enterUrl": "https://mich1803.github.io/academic-portfolio/publications/scholar-explainable-machine-learning-for-earthquakes-shap-interpretation-of-cnns-to-distinguish-seismic-spec-2025/"
+          "enterUrl": "https://mich1803.github.io/portfolio/publications/scholar-explainable-machine-learning-for-earthquakes-shap-interpretation-of-cnns-to-distinguish-seismic-spec-2025/"
+        },
+        {
+          "title": "Conference contributions…",
+          "items": [
+            {
+              "title": "An Explainability Framework for Using Spectrograms with Spatial Attention and SHAP to Monitor Fault-Zone Evolution During The Seismic Cycle",
+              "subtext": "AGU26",
+              "subtext2": "A framework combining spatial attention and SHAP to interpret spectrogram-based models of fault-zone evolution.",
+              "enterUrl": "https://mich1803.github.io/portfolio/publications/scholar-an-explainability-framework-for-using-spectrograms-with-spatial-attention-and-shap-to-monitor-fault--2026/"
+            },
+            {
+              "title": "Explainable AI for Understanding Seismic Signatures of Fault-Zone Evolution During The Seismic Cycle",
+              "subtext": "AGU26",
+              "subtext2": "AGU26 poster on using explainable AI to study seismic signatures of fault-zone evolution.",
+              "enterUrl": "https://mich1803.github.io/portfolio/publications/scholar-explainable-ai-for-understanding-seismic-signatures-of-fault-zone-evolution-during-the-seismic-cycle-2026/"
+            },
+            {
+              "title": "From Foreshock-Aftershock Classification to Time-Dependent Seismic Cycle Monitoring: Station-Wise CNN-SHAP Analysis of Norcia 2016",
+              "subtext": "ML4SEG 2026 Abstract Volume, Miscellanea INGV 113",
+              "subtext2": "Station-specific CNNs and SHAP track how seismic waveform features vary across the 2016 Norcia sequence.",
+              "enterUrl": "https://mich1803.github.io/portfolio/publications/ml4seg-2026-station-wise-cnn-shap/"
+            },
+            {
+              "title": "Analysis of Foreshocks and Aftershocks in a microseismic sequence in Switzerland using Explainable AI",
+              "subtext": "EGU26, 2026",
+              "subtext2": "A CNN distinguishes pre- and post-mainshock seismic traces, while SHAP identifies physically meaningful 30–40 Hz features linked to foreshock activity.",
+              "enterUrl": "https://mich1803.github.io/portfolio/publications/scholar-analysis-of-foreshocks-and-aftershocks-in-a-microseismic-sequence-in-switzerland-using-explainable-a-2026/"
+            },
+            {
+              "title": "Station-Level and Network-Wide SHAP Explanation of CNN Models for Seismic Cycle Monitoring: Evidence from Norcia 2016",
+              "subtext": "EGU26, 2026",
+              "subtext2": "CNNs classify foreshocks and aftershocks with high accuracy, while SHAP reveals that station-specific effects strongly influence model interpretability.",
+              "enterUrl": "https://mich1803.github.io/portfolio/publications/scholar-station-level-and-network-wide-shap-explanation-of-cnn-models-for-seismic-cycle-monitoring-evidence--2026/"
+            }
+          ]
         }
       ]
     },
@@ -114,52 +114,52 @@
       "items": [
         {
           "title": "PlayMAKER: Bringing Tech to Every Team, Every Level, Every Sport.",
-          "image": "images/chip.png",
+          "image": "images/camcorder.png",
           "subtext": "PlayMAKER · 2026",
           "subtext2": "Open-source tools for sports content creation, digital publishing, and media workflows.",
-          "enterUrl": "https://mich1803.github.io/academic-portfolio/projects/playmaker/"
+          "enterUrl": "https://mich1803.github.io/portfolio/projects/playmaker/"
         },
         {
           "title": "The KISS",
-          "image": "images/chip.png",
+          "image": "images/pixel-frame.png",
           "subtext": "Sapienza University of Rome · 2026",
           "subtext2": "A neural cellular automaton that grows Klimt's The Kiss from a single cell.",
-          "enterUrl": "https://mich1803.github.io/academic-portfolio/projects/the-kiss/"
+          "enterUrl": "https://mich1803.github.io/portfolio/projects/the-kiss/"
         },
         {
           "title": "ECDSA Blockchain",
-          "image": "images/chip.png",
+          "image": "images/coin.png",
           "subtext": "Sapienza University of Rome · 2026",
           "subtext2": "An educational blockchain connecting elliptic curves, mining, and cryptographic attacks.",
-          "enterUrl": "https://mich1803.github.io/academic-portfolio/projects/ecdsa-blockchain/"
+          "enterUrl": "https://mich1803.github.io/portfolio/projects/ecdsa-blockchain/"
         },
         {
           "title": "Two Suns Gravity Visualizer",
-          "image": "images/chip.png",
+          "image": "images/sun.png",
           "subtext": "2025",
           "subtext2": "A gravitational basin visualizer that turns orbital simulations into generative wallpapers.",
-          "enterUrl": "https://mich1803.github.io/academic-portfolio/projects/two-suns-gravity-visualizer/"
+          "enterUrl": "https://mich1803.github.io/portfolio/projects/two-suns-gravity-visualizer/"
         }
       ]
     },
     {
       "id": "blog",
       "title": "Blog",
-      "icon": "images/video.png",
+      "icon": "images/diary.png",
       "items": [
         {
           "title": "How I Ended Up in Rome's New Basketball Scene Thanks to Artificial Intelligence",
-          "image": "images/video.png",
+          "image": "images/basketball.png",
           "subtext": "2026",
           "subtext2": "Basketball, coincidences and AI: the personal story that took me all the way to the coaching staff of Rome's new team.",
-          "enterUrl": "https://mich1803.github.io/academic-portfolio/posts/basket/"
+          "enterUrl": "https://mich1803.github.io/portfolio/posts/basket/"
         },
         {
           "title": "Codenames LLM Showdown: A Dive into the Early Days of Prompt Engineering and Agentic AI",
-          "image": "images/video.png",
+          "image": "images/robot-lens.png",
           "subtext": "2026",
           "subtext2": "LLM agents play Codenames through prompts, roles, and strategic collaboration.",
-          "enterUrl": "https://mich1803.github.io/academic-portfolio/posts/codenames-llm-showdown/"
+          "enterUrl": "https://mich1803.github.io/portfolio/posts/codenames-llm-showdown/"
         }
       ]
     },

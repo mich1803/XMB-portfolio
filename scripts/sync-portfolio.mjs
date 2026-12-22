@@ -1,4 +1,4 @@
-import { copyFile, readFile, readdir, writeFile } from 'node:fs/promises';
+import { readFile, readdir, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { basename, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -28,7 +28,7 @@ const [bio, cv, config] = await Promise.all([
   readFile(join(academic, 'src/data/scholar-publications.json'), 'utf8').then(JSON.parse),
 ]);
 
-async function collection(name, icon) {
+async function collection(name) {
   const directory = join(content, name);
   const files = (await readdir(directory)).filter((file) => file.endsWith('.md'));
   const entries = await Promise.all(files.map((file) => frontmatter(join(directory, file))));
@@ -37,29 +37,47 @@ async function collection(name, icon) {
       .map((entry) => [entry.translation_of, entry]),
   );
 
-  return entries.filter((entry) => {
-    if (entry.translation_of) return false;
-    if (name !== 'publications') return true;
-    const override = config.publications?.[entry.publication_key] ?? {};
-    const type = override.type ?? entry.type;
-    return entry.visible !== false && override.visible !== false && type !== false;
-  }).map((entry) => ({
-    ...entry,
-    ...translations.get(entry.id),
-    id: entry.id,
-  })).sort((a, b) => String(b.date ?? '').localeCompare(String(a.date ?? ''))).map((entry) => ({
-    title: entry.title,
-    image: image(icon),
-    subtext: name === 'publications'
-      ? (entry.journal || entry.date?.slice(0, 4))
-      : metadata(entry.institution, entry.date?.slice(0, 4)),
-    subtext2: entry.featured_description ?? entry.description,
-    enterUrl: route(`${name}/${entry.id}/`),
-  }));
+  return entries.filter((entry) => !entry.translation_of)
+    .map((entry) => ({ ...entry, ...translations.get(entry.id), id: entry.id }))
+    .sort((a, b) => String(b.date ?? '').localeCompare(String(a.date ?? '')));
 }
 
+const itemFor = (name, entry, icon) => ({
+  title: entry.title,
+  image: icon && image(icon),
+  subtext: name === 'publications'
+    ? (entry.journal || entry.date?.slice(0, 4))
+    : metadata(entry.institution, entry.date?.slice(0, 4)),
+  subtext2: entry.featured_description ?? entry.description,
+  enterUrl: route(`${name}/${entry.id}/`),
+});
+
 const [publications, projects, posts] = await Promise.all([
-  collection('publications', 'eq'), collection('projects', 'chip'), collection('posts', 'video'),
+  collection('publications'), collection('projects'), collection('posts'),
+]);
+const research = [];
+const conferences = [];
+for (const entry of publications) {
+  const override = config.publications?.[entry.publication_key] ?? {};
+  const type = override.type ?? entry.type;
+  if (entry.visible === false || override.visible === false || type === false) continue;
+
+  const conference = typeof type === 'string'
+    && /^conference\b/i.test(type)
+    && !/\b(?:paper|proceedings)\b/i.test(type);
+  (conference ? conferences : research).push(itemFor('publications', entry));
+}
+if (conferences.length) research.push({ title: 'Conference contributions…', items: conferences });
+
+const projectIcons = new Map([
+  ['playmaker', 'camcorder'],
+  ['the-kiss', 'pixel-frame'],
+  ['ecdsa-blockchain', 'coin'],
+  ['two-suns-gravity-visualizer', 'sun'],
+]);
+const postIcons = new Map([
+  ['basket', 'basketball'],
+  ['codenames-llm-showdown', 'robot-lens'],
 ]);
 const socialIcons = new Map([
   ['Github', 'github'], ['Mail', 'mail'], ['Google Scholar', 'graduation'],
@@ -69,7 +87,8 @@ const socialIcons = new Map([
 const sections = [
   section('about', 'About Me', 'new_user', [{
     title: bio.name,
-    image: 'images/profile.jpeg',
+    image: image('propic'),
+    imageClass: 'profile-photo',
     subtext: metadata(bio.institution, bio.location),
     subtext2: bio.shortBio,
     enterUrl: route(),
@@ -87,9 +106,9 @@ const sections = [
     subtext: metadata(entry.institution, entry.period),
     subtext2: entry.description,
   }))),
-  section('research', 'Publications', 'research', publications),
-  section('projects', 'Projects', 'pc', projects),
-  section('blog', 'Blog', 'video', posts),
+  section('research', 'Publications', 'research', research),
+  section('projects', 'Projects', 'pc', projects.map((entry) => itemFor('projects', entry, projectIcons.get(entry.id) ?? 'chip'))),
+  section('blog', 'Blog', 'diary', posts.map((entry) => itemFor('posts', entry, postIcons.get(entry.id) ?? 'diary'))),
   section('contacts', 'Contacts', 'contacts', SOCIALS.filter((link) => link.isActive).map((link) => ({
     title: link.name === 'Github' ? 'GitHub' : link.name === 'Mail' ? 'Email' : link.name,
     image: image(socialIcons.get(link.name) ?? 'contacts'),
@@ -97,6 +116,5 @@ const sections = [
   }))),
 ];
 
-await copyFile(join(academic, 'public', bio.avatar), new URL('../images/profile.jpeg', import.meta.url));
 await writeFile(new URL('../data/portfolio.json', import.meta.url), `${JSON.stringify({ sections }, null, 2)}\n`);
 console.log(`Synced ${sections.length} sections from ${academic}`);
