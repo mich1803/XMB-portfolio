@@ -4,15 +4,13 @@
       "id": "about",
       "title": "About Me",
       "icon": "images/new_user.png",
-      "iconClass": "home",
-      "active": true,
       "items": [
         {
           "title": "Michele Magrini",
-          "subtext": "MSc in Applied Matematics & AI",
-          "subtext2": "I am a technically driven student researcher with a strong interest in machine learning and applied mathematics. ",
-          "image": "images/propic.png",
-          "imageClass": "abimg"
+          "image": "images/profile.jpeg",
+          "subtext": "Sapienza University · Rome, Italy",
+          "subtext2": "M.Sc. student in Applied Mathematics for Artificial Intelligence and Student Researcher.",
+          "enterUrl": "https://mich1803.github.io/academic-portfolio/"
         }
       ]
     },
@@ -20,28 +18,24 @@
       "id": "education",
       "title": "Education",
       "icon": "images/graduation.png",
-      "iconClass": "settings",
       "items": [
         {
-          "title": "MSc in Applied Mathematics (AI)",
-          "subtext": "La Sapienza (Rome), Master's Degree, 2025 - Present",
-          "subtext2": "Building advanced expertise in AI with a strong mathematical foundation. Focused on deep learning, generative models, and NLP, supported by rigorous training in statistical inference and mathematical modeling. Applying these methods to complex systems, physics-informed learning, and emerging areas such as quantum AI.",
+          "title": "M.Sc. in Applied Mathematics for Artificial Intelligence",
           "image": "images/graph.png",
-          "imageClass": "abimg"
+          "subtext": "Sapienza University of Rome · 2025 - Present | Rome, Italy",
+          "subtext2": "Advanced coursework in machine learning, deep learning, statistical inference, and mathematical modeling."
         },
         {
-          "title": "BSc in Mathematics for AI",
-          "subtext": "La Sapienza (Rome), Bachelor's Degree, 2022 - 2025",
-          "subtext2": "Built a strong foundation in artificial intelligence through coursework in machine learning, data analysis, and mathematical modeling. Applied theoretical knowledge in projects involving optimization algorithms, algorithmic decision-making, and database systems.",
+          "title": "B.Sc. in Mathematical Sciences for Artificial Intelligence",
           "image": "images/math.png",
-          "imageClass": "resimg"
+          "subtext": "Sapienza University of Rome · 2022 - 2025 | Rome, Italy",
+          "subtext2": "Strong foundation in machine learning, optimization, numerical methods, and data analysis. · Thesis: Machine Learning for Sensor Signals: Time Series Classification in Real-World Environments"
         },
         {
-          "title": "HS Diploma in Computer Science",
-          "subtext": "ITIS Trafelli (Nettuno), High School, 2017 - 2022",
-          "subtext2": "Foundational experience in electronics, telecommunications, networking, and software development (front-end and back-end).",
+          "title": "Technical High School Diploma in Computer Science",
           "image": "images/pc.png",
-          "imageClass": "sysimg"
+          "subtext": "ITIS Luigi Trafelli · 2017 - 2022 | Nettuno, Italy",
+          "subtext2": "Specialized in computer science, software development, networking, and database systems."
         }
       ]
     },
@@ -49,53 +43,123 @@
       "id": "experience",
       "title": "Experience",
       "icon": "images/experience.png",
-      "iconClass": "messages",
       "items": [
         {
-          "title": "ML Researcher (Scholarship)",
-          "subtext": "La Sapienza (Earth Science), 2025-2026",
-          "subtext2": "Exploring and Evaluating Explainable AI techniques applied to seismology.",
+          "title": "Student Researcher - Explainable ML for Earth Science",
           "image": "images/eq.png",
-          "imageClass": "abimg"
+          "subtext": "Sapienza University of Rome · 2025 - Present | Rome, Italy",
+          "subtext2": "Applying explainable machine learning to earthquake dynamics, with a focus on interpretable models for fault-stress evolution during the seismic cycle."
         },
         {
-          "title": "ML Researcher (Collaboration)",
-          "subtext": "Sensichips SRL, 2025",
-          "subtext2": "Design and optimization of machine learning models and algorithms for embedded, low-power, and resource-constrained environments for time series classification.",
+          "title": "R&D Collaborator - Edge AI for Chemical Sensing",
           "image": "images/chip.png",
-          "imageClass": "abimg"
+          "subtext": "SensiChips · 2025 | Anzio, Italy",
+          "subtext2": "Designed efficient machine learning algorithms for chemical sensing under embedded constraints, enabling continual learning and robustness to sensor drift through quantization and optimized weight updates."
         }
       ]
     },
     {
       "id": "research",
-      "title": "Research",
+      "title": "Publications",
       "icon": "images/research.png",
-      "iconClass": "messages",
       "items": [
         {
-          "title": "XAI Foreshocks/Aftershocks Analysis in Diemtigen (CH)",
-          "subtext": "L. Laurenti et al. 2026 (XAI, Seismology) [EGU26 Abstract]",
-          "subtext2": "Analysis of SHAP on a Swiss microseismic sequence and exploring of new ante-hoc XAI techniques.",
+          "title": "An Explainability Framework for Using Spectrograms with Spatial Attention and SHAP to Monitor Fault-Zone Evolution During The Seismic Cycle",
           "image": "images/eq.png",
-          "imageClass": "abimg",
-          "enterUrl": "https://doi.org/10.5194/egusphere-egu26-13268"
+          "subtext": "AGU26",
+          "subtext2": "A framework combining spatial attention and SHAP to interpret spectrogram-based models of fault-zone evolution.",
+          "enterUrl": "https://mich1803.github.io/academic-portfolio/publications/scholar-an-explainability-framework-for-using-spectrograms-with-spatial-attention-and-shap-to-monitor-fault--2026/"
         },
         {
-          "title": "Norcia (IT) 2016 Station-Level and Network-Wide SHAP Explanation",
-          "subtext": "F. Marrocco et al. 2026 (XAI, Seismology) [EGU26 Abstract]",
-          "subtext2": "Analysis of SHAP results for the understanding of Seismic Cycle.",
+          "title": "Explainable AI for Understanding Seismic Signatures of Fault-Zone Evolution During The Seismic Cycle",
           "image": "images/eq.png",
-          "imageClass": "abimg",
-          "enterUrl": "https://doi.org/10.5194/egusphere-egu26-10105"
+          "subtext": "AGU26",
+          "subtext2": "AGU26 poster on using explainable AI to study seismic signatures of fault-zone evolution.",
+          "enterUrl": "https://mich1803.github.io/academic-portfolio/publications/scholar-explainable-ai-for-understanding-seismic-signatures-of-fault-zone-evolution-during-the-seismic-cycle-2026/"
         },
         {
-          "title": "Explainable CNN for Earthquake Foreshock/Aftershock Classification",
-          "subtext": "M. Magrini et al. 2025 (XAI, Seismology) [ICIAP25]",
-          "subtext2": "RGB spectrogram CNN with SHAP can reveal time-frequency features linked to fault-zone evolution.",
+          "title": "From Foreshock-Aftershock Classification to Time-Dependent Seismic Cycle Monitoring: Station-Wise CNN-SHAP Analysis of Norcia 2016",
           "image": "images/eq.png",
-          "imageClass": "abimg",
-          "enterUrl": "https://doi.org/10.1007/978-3-032-10185-3_25"
+          "subtext": "ML4SEG 2026 Abstract Volume, Miscellanea INGV 113",
+          "subtext2": "Station-specific CNNs and SHAP track how seismic waveform features vary across the 2016 Norcia sequence.",
+          "enterUrl": "https://mich1803.github.io/academic-portfolio/publications/ml4seg-2026-station-wise-cnn-shap/"
+        },
+        {
+          "title": "Analysis of Foreshocks and Aftershocks in a microseismic sequence in Switzerland using Explainable AI",
+          "image": "images/eq.png",
+          "subtext": "EGU26, 2026",
+          "subtext2": "A CNN distinguishes pre- and post-mainshock seismic traces, while SHAP identifies physically meaningful 30–40 Hz features linked to foreshock activity.",
+          "enterUrl": "https://mich1803.github.io/academic-portfolio/publications/scholar-analysis-of-foreshocks-and-aftershocks-in-a-microseismic-sequence-in-switzerland-using-explainable-a-2026/"
+        },
+        {
+          "title": "Station-Level and Network-Wide SHAP Explanation of CNN Models for Seismic Cycle Monitoring: Evidence from Norcia 2016",
+          "image": "images/eq.png",
+          "subtext": "EGU26, 2026",
+          "subtext2": "CNNs classify foreshocks and aftershocks with high accuracy, while SHAP reveals that station-specific effects strongly influence model interpretability.",
+          "enterUrl": "https://mich1803.github.io/academic-portfolio/publications/scholar-station-level-and-network-wide-shap-explanation-of-cnn-models-for-seismic-cycle-monitoring-evidence--2026/"
+        },
+        {
+          "title": "Explainable Machine Learning for Earthquakes: SHAP Interpretation of CNNs to Distinguish Seismic Spectrograms of Foreshocks and Aftershocks",
+          "image": "images/eq.png",
+          "subtext": "International Conference on Image Analysis and Processing, 312-323, 2025",
+          "subtext2": "A CNN classifies foreshocks and aftershocks with 99.66% accuracy, while SHAP links its predictions to a narrow 30 Hz band and reveals possible fault-healing patterns.",
+          "enterUrl": "https://mich1803.github.io/academic-portfolio/publications/scholar-explainable-machine-learning-for-earthquakes-shap-interpretation-of-cnns-to-distinguish-seismic-spec-2025/"
+        }
+      ]
+    },
+    {
+      "id": "projects",
+      "title": "Projects",
+      "icon": "images/pc.png",
+      "items": [
+        {
+          "title": "PlayMAKER: Bringing Tech to Every Team, Every Level, Every Sport.",
+          "image": "images/chip.png",
+          "subtext": "PlayMAKER · 2026",
+          "subtext2": "Open-source tools for sports content creation, digital publishing, and media workflows.",
+          "enterUrl": "https://mich1803.github.io/academic-portfolio/projects/playmaker/"
+        },
+        {
+          "title": "The KISS",
+          "image": "images/chip.png",
+          "subtext": "Sapienza University of Rome · 2026",
+          "subtext2": "A neural cellular automaton that grows Klimt's The Kiss from a single cell.",
+          "enterUrl": "https://mich1803.github.io/academic-portfolio/projects/the-kiss/"
+        },
+        {
+          "title": "ECDSA Blockchain",
+          "image": "images/chip.png",
+          "subtext": "Sapienza University of Rome · 2026",
+          "subtext2": "An educational blockchain connecting elliptic curves, mining, and cryptographic attacks.",
+          "enterUrl": "https://mich1803.github.io/academic-portfolio/projects/ecdsa-blockchain/"
+        },
+        {
+          "title": "Two Suns Gravity Visualizer",
+          "image": "images/chip.png",
+          "subtext": "2025",
+          "subtext2": "A gravitational basin visualizer that turns orbital simulations into generative wallpapers.",
+          "enterUrl": "https://mich1803.github.io/academic-portfolio/projects/two-suns-gravity-visualizer/"
+        }
+      ]
+    },
+    {
+      "id": "blog",
+      "title": "Blog",
+      "icon": "images/video.png",
+      "items": [
+        {
+          "title": "How I Ended Up in Rome's New Basketball Scene Thanks to Artificial Intelligence",
+          "image": "images/video.png",
+          "subtext": "2026",
+          "subtext2": "Basketball, coincidences and AI: the personal story that took me all the way to the coaching staff of Rome's new team.",
+          "enterUrl": "https://mich1803.github.io/academic-portfolio/posts/basket/"
+        },
+        {
+          "title": "Codenames LLM Showdown: A Dive into the Early Days of Prompt Engineering and Agentic AI",
+          "image": "images/video.png",
+          "subtext": "2026",
+          "subtext2": "LLM agents play Codenames through prompts, roles, and strategic collaboration.",
+          "enterUrl": "https://mich1803.github.io/academic-portfolio/posts/codenames-llm-showdown/"
         }
       ]
     },
@@ -103,51 +167,45 @@
       "id": "contacts",
       "title": "Contacts",
       "icon": "images/contacts.png",
-      "iconClass": "messages",
       "items": [
-        {
-          "title": "E-Mail",
-          "image": "images/mail.png",
-          "imageClass": "abimg",
-          "link": {
-            "text": "michelemagrini2003@gmail.com",
-            "href": "mailto:michelemagrini2003@gmail.com"
-          }
-        },
         {
           "title": "GitHub",
           "image": "images/github.png",
-          "imageClass": "abimg",
           "link": {
-            "text": "mich1803",
-            "href": "https://github.com/mich1803"
+            "href": "https://github.com/mich1803",
+            "text": "Follow me on Github"
+          }
+        },
+        {
+          "title": "Email",
+          "image": "images/mail.png",
+          "link": {
+            "href": "mailto:michelemagrini2003@gmail.com",
+            "text": "michelemagrini2003@gmail.com"
           }
         },
         {
           "title": "Google Scholar",
           "image": "images/graduation.png",
-          "imageClass": "abimg",
           "link": {
-            "text": "Michele Magrini",
-            "href": "https://scholar.google.com/citations?user=_gx5hKUAAAAJ&hl=it"
+            "href": "https://scholar.google.com/citations?user=_gx5hKUAAAAJ&hl=it",
+            "text": "Michele Magrini on Google Scholar"
+          }
+        },
+        {
+          "title": "ORCID",
+          "image": "images/research.png",
+          "link": {
+            "href": "https://orcid.org/0009-0008-9246-1192",
+            "text": "Michele Magrini on ORCID"
           }
         },
         {
           "title": "LinkedIn",
           "image": "images/linkedin.png",
-          "imageClass": "abimg",
           "link": {
-            "text": "linkedin.com/in/michele-magrini/",
-            "href": "https://www.linkedin.com/in/michele-magrini/"
-          }
-        },
-        {
-          "title": "Instagram",
-          "image": "images/ig.png",
-          "imageClass": "abimg",
-          "link": {
-            "text": "@michelemagrini_",
-            "href": "https://www.instagram.com/michelemagrini_/"
+            "href": "https://www.linkedin.com/in/michele-magrini/",
+            "text": "Connect with me on LinkedIn"
           }
         }
       ]
